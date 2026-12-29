@@ -1,7 +1,9 @@
-import { ElectronAPI } from '@electron-toolkit/preload'
+export {}
 
-interface Window {
-  nova: {
-    getAppStatus: () => Promise<string>
+declare global {
+  interface Window {
+    nova?: {
+      getAppStatus: () => Promise<string>
+    }
   }
 }

@@ -5,11 +5,16 @@ function App(): React.JSX.Element {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    if (typeof window.nova === 'undefined') {
+      setStatus(
+        'Web preview is running. Desktop system features require the NOVA OS application.'
+      )
+      return
+    }
+
     window.nova
       .getAppStatus()
-      .then((result) => {
-        setStatus(result)
-      })
+      .then(setStatus)
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : 'Connection failed')
         setStatus('Connection failed')
